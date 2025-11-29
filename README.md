@@ -1,70 +1,200 @@
-# Getting Started with Create React App
+# Car Rental Reservation System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple React-based **Car Rental Reservation System** where users can:
 
-## Available Scripts
+- Select pick-up and drop-off dates  
+- Enter driver age and number of passengers  
+- See available cars filtered by capacity  
+- Select a car and view a detailed rental summary including total price  
 
-In the project directory, you can run:
+This project is ideal for practicing **React state management**, **component composition**, and **basic business logic**.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 🎯 **Date selection**
+  - Pick-up and drop-off dates with validation  
+  - Drop-off date cannot be before pick-up date  
 
-### `npm test`
+- 👤 **Driver age validation**
+  - Minimum age is 18  
+  - Warning text if the driver is underage  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- 🚗 **Car filtering**
+  - Car list is filtered based on number of passengers  
+  - Shows how many matching cars were found  
+  - Each car card displays:
+    - Name, type, gear (automatic/manual)
+    - Passenger capacity & luggage capacity
+    - Daily price
+    - Features (tags like Bluetooth, Navigation, etc.)
 
-### `npm run build`
+- 📄 **Rental summary**
+  - Selected car info (name + type)
+  - Rental period in days
+  - Driver age and passengers
+  - Total price: `pricePerDay × days`
+  - Helpful messages if car or dates are not selected yet
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **React** (functional components & hooks)
+- **JavaScript (ES6+)**
+- **CSS** (via `App.css` and utility classes)
 
-### `npm run eject`
+No backend is required — all data comes from a local `CARS` constant.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Getting Started
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 1. Clone the repository
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+git clone https://github.com/your-username/car-rental-reservation.git
+cd car-rental-reservation
 
-## Learn More
+2. Install dependencies
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. Start the development server
+npm start
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The app will typically be available at:
+http://localhost:3000
 
-### Code Splitting
+Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+src/
+├─ components/
+│  ├─ CarForm.jsx
+│  ├─ CarList.jsx
+│  ├─ CarCard.jsx
+│  └─ RentalSummary.jsx
+├─ constants/
+│  └─ cars.js
+├─ App.jsx
+├─ App.css
+└─ index.js
 
-### Analyzing the Bundle Size
+constants/cars.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Contains the static list of cars:
+	•	id
+	•	name
+	•	type (e.g. sedan, suv, hatchback, sports)
+	•	passengers
+	•	gear (automatic/manual)
+	•	pricePerDay
+	•	luggage
+	•	image
+	•	features (array of strings)
+    
+export const CARS = [
+  {
+    id: 1,
+    name: "Toyota Corolla",
+    type: "sedan",
+    passengers: 5,
+    gear: "automatic",
+    pricePerDay: 45,
+    luggage: 2,
+    image: "/images/corolla.png",
+    features: ["Air Conditioning", "Bluetooth", "USB Charger"],
+  },
+  // ...
+];
 
-### Making a Progressive Web App
+Main Components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+App.jsx
+	•	Holds the main application state:
+	•	pickupDate
+	•	dropOffDate
+	•	driverAge
+	•	passengers
+	•	selectedCar
+	•	Calculates:
+	•	days (difference between pick-up and drop-off)
+	•	totalAmount (selectedCar.pricePerDay * days)
+	•	Renders:
+	•	<CarForm /> for input
+	•	<CarList /> for available cars
+	•	<RentalSummary /> for final calculation
 
-### Advanced Configuration
+CarForm.jsx
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Form card where the user can:
+	•	Choose pick-up date (cannot be before today)
+	•	Choose drop-off date (cannot be before pick-up date)
+	•	Enter driver age (min 18)
+	•	Enter number of passengers (min 1)
 
-### Deployment
+All values are controlled via props like setPickupDate, setDropOffDate, etc.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+CarList.jsx
+	•	Receives cars, selectedCar, setSelectedCar, and passengers as props.
+	•	Filters cars by:
+    const filteredCars = cars.filter((car) => car.passengers >= passengers);
+    	•	Shows:
+	•	Number of cars found
+	•	A message when no cars match the passenger count
+	•	Maps over filteredCars and renders <CarCard /> for each.
 
-### `npm run build` fails to minify
+CarCard.jsx
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Displays a single car:
+	•	Image, name, type, gear
+	•	Luggage capacity and features
+	•	Daily price
+	•	“Select Car” / “Selected” button
+
+Highlights the selected car using the isSelected prop and a CSS class.
+
+RentalSummary.jsx
+
+Shows a summary of the booking:
+	•	Selected car (or placeholder if none selected)
+	•	Rental period with dates and days count
+	•	Driver age + underage warning if < 18
+	•	Passenger count
+	•	Total price with breakdown (pricePerDay × days)
+
+Includes guard conditions like:
+	•	No car selected → “No car selected yet”
+	•	Invalid or missing dates → “Select pick-up and drop-off dates”
+	•	Underage driver → “must be at least 18 years old”
+	•	Otherwise → display total price
+
+How the Day Calculation Works
+
+    const getDayCount = () => {
+  if (!pickupDate || !dropOffDate) return 0;
+
+  const start = new Date(pickupDate);
+  const end = new Date(dropOffDate);
+  const diffTime = end - start;
+  const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+  return diffDays > 0 ? diffDays : 0;
+};
+
+    •	Ensures dates exist
+	•	Converts to Date objects
+	•	Calculates difference in milliseconds
+	•	Converts to days
+	•	Prevents negative values (returns 0 if result is not positive)
+
+    Possible Improvements
+
+Some ideas to extend this project:
+	•	Add form validation messages under each field
+	•	Add discounts (e.g. long-term rental discount)
+	•	Add extra options (GPS, child seat, insurance)
+	•	Persist selections in localStorage
+	•	Fetch available cars from an API instead of a local constant
+	•	Add currency formatting and i18n for multi-language support
+

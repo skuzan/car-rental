@@ -1,38 +1,415 @@
+/* ========== GLOBAL RESET ========== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  background: radial-gradient(circle at top, #1f2933 0, #020617 45%, #020617 100%);
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* ========== APP LAYOUT ========== */
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 32px 16px 40px;
 }
 
-.App-link {
-  color: #61dafb;
+.App-header {
+  text-align: center;
+  margin-bottom: 32px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+  color: #f9fafb;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* İçerik grid’i: sol = form + liste, sağ = özet */
+.app-content {
+  width: 100%;
+  max-width: 1150px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .app-content {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* ========== CARD GENEL STİL (GLASSMORPHISM) ========== */
+
+.card {
+  background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.92));
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 14px 0;
+  color: #f9fafb;
+}
+
+/* ========== CAR FORM (FİLTRELER) ========== */
+
+.car-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 800px) {
+  .car-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .car-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #d1d5db;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.form-input,
+.form-select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 13px;
+  outline: none;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease,
+    background 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 1);
+}
+
+.form-input[type="number"]::-webkit-inner-spin-button,
+.form-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form-helper {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ========== CAR LIST ========== */
+
+.car-list-wrapper {
+  margin-top: 10px;
+}
+
+.car-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.car-list-subtitle {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.car-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* ========== CAR CARD ========== */
+
+.car-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #020617, #020617 70%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+  border-color: #38bdf8;
+}
+
+.car-card.selected {
+  border-color: #38bdf8;
+  box-shadow: 0 22px 50px rgba(56, 189, 248, 0.55);
+}
+
+/* Görsel alanı */
+.car-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+}
+
+.car-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 0.25s ease;
+}
+
+.car-card:hover .car-image {
+  transform: scale(1.09);
+}
+
+/* Badge / tip label */
+.car-type-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+/* Otomatik / Manuel badge */
+.car-gear-chip {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.9);
+  color: #022c22;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Kart içerik alanı */
+.car-content {
+  padding: 12px 12px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.car-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.car-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.car-passengers {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.car-meta {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.car-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.car-feature-pill {
+  background: rgba(15, 118, 110, 0.2);
+  color: #6ee7b7;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+/* Alt kısım: fiyat + buton */
+.car-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(55, 65, 81, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.car-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.car-price span {
+  font-size: 11px;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+/* ========== BUTTONS ========== */
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease,
+    background 0.2s ease, opacity 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0b1120;
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.5);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.7);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 9px rgba(56, 189, 248, 0.7);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* ========== RENTAL SUMMARY (SAĞ BLOK) ========== */
+
+.summary-card {
+  /* .card ile birlikte kullanılıyor */
+}
+
+.summary-section {
+  margin-bottom: 14px;
+}
+
+.summary-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 3px;
+}
+
+.summary-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.summary-highlight {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.summary-muted {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.summary-divider {
+  height: 1px;
+  background: rgba(55, 65, 81, 0.9);
+  margin: 12px 0;
+}
+
+.summary-empty {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 600px) {
+  .App {
+    padding: 24px 12px 32px;
+  }
+
+  .app-title {
+    font-size: 26px;
   }
 }
